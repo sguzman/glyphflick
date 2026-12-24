@@ -125,3 +125,23 @@ It does **not** own the user's Hyprland configuration, global keybindings, deskt
 ## License
 
 Not selected yet. No license is implied by the public repository.
+
+## Nix
+
+The repository provides a Linux package, an app, a development shell, and
+a package build check. From a checkout
+
+```sh
+rom build .#glyphflick
+nix run .#glyphflick
+nix develop
+nix flake check
+```
+
+Other flakes can pin `github:sguzman/glyphflick` as an input and use
+`inputs.glyphflick.packages.${system}.default`. Commit the consuming
+flake's lockfile to retain the selected revision.
+
+The Cargo lockfile pins egui to a Git revision. Nix fetches that revision
+while importing the lockfile; the first evaluation needs network access.
+The package resolves the emoji font and wl-copy through Nix store paths.
